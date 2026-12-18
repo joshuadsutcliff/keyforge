@@ -24,6 +24,19 @@ cd ios && xcodegen generate
 open KeyForge.xcodeproj
 ```
 
+## Installing Early with Sideloadly (macOS / Windows)
+
+If you want to test KeyForge on your iPhone before App Store release, you can sideload a `.ipa` build with [Sideloadly](https://sideloadly.io):
+
+1. **Get the `.ipa`:** Download `KeyForge.ipa` from this repository's **Releases** page (or archive in Xcode and export an unsigned `.ipa`).
+2. **Connect your iPhone:** Plug your iPhone into your Mac or PC over USB, unlock it, and tap **Trust**.
+3. **Sideload:** Open Sideloadly, drag `KeyForge.ipa` into the IPA box, enter your Apple ID, and click **Start**.
+   - *Free Apple ID note:* KeyForge includes both the host app and the keyboard extension, which uses 2 of Apple's 3 active free-account app slots and renews every 7 days (Sideloadly's Wi-Fi refresh handles this automatically).
+4. **Trust & enable on iPhone:**
+   - Turn on **Developer Mode** under `Settings -> Privacy & Security -> Developer Mode` (reboot if prompted).
+   - Trust your signing certificate under `Settings -> General -> VPN & Device Management`.
+   - Enable the keyboard under `Settings -> General -> Keyboard -> Keyboards -> Add New Keyboard -> KeyForge` (optionally toggle **Allow Full Access** for GIFs, Wikipedia Search, Clipboard, and AI tools).
+
 ## Privacy
 
 KeyForge works offline with **Allow Full Access** turned OFF. See [PRIVACY.md](PRIVACY.md) for full details on local storage and optional Full Access features.
