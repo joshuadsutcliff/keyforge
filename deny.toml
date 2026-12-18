@@ -1,0 +1,30 @@
+# KeyForge supply-chain and license policy (Tier 1 Engineering Standard)
+
+[advisories]
+db-path = "~/.cargo/advisory-db"
+db-urls = ["https://github.com/rustsec/advisory-db"]
+ignore = []
+
+[licenses]
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Unicode-3.0",
+    "Zlib",
+]
+confidence-threshold = 0.8
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true
+deny = [
+    { name = "fs2", reason = "No flock/fcntl locks permitted in iOS extension or App Group paths (0xdead10cc risk)." },
+    { name = "fd-lock", reason = "No flock/fcntl locks permitted in iOS extension or App Group paths (0xdead10cc risk)." },
+    { name = "tikv-jemallocator", reason = "Use Rust System allocator on iOS to avoid retained dirty heap pages under Jetsam." },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

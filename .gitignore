@@ -1,0 +1,6 @@
+/target/
+/ios/KeyForge.xcodeproj/
+/ios/Frameworks/KeyForgeFFI.xcframework/
+.DS_Store
+*.xcuserdatad
+*.xcworkspace

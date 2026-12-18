@@ -1,0 +1,4 @@
+module KeyForgeFFI {
+    header "keyforge_ffi.h"
+    export *
+}
