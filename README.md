@@ -2,7 +2,7 @@
 
 <div align="center">
   <h1>KeyForge</h1>
-  <p><strong>A privacy-first, offline-first custom iOS keyboard with a memory-safe Rust core and native UIKit/SwiftUI shell.</strong></p>
+  <p><strong>A privacy-first, offline-first custom iOS keyboard built on a memory-safe Rust core.</strong></p>
 
 [![Status][status-shield]][install-anchor]
 [![License][license-shield]][license-anchor]
@@ -28,18 +28,23 @@
 
 ## What KeyForge Does
 
-1. **Fast offline typing & glide decoding:** Combines adaptive spatial hitboxes, tap-vs-glide disambiguation, geometric swipe decoding with double-letter dwell scoring, URL/code suppression, and a local undo ring.
-2. **On-device language model:** Runs a memory-mapped 45k frequency dictionary (`KFD1`), an extension-private SQLite personal dictionary, offline contextual grammar reranking, and guarded retroactive repair.
-3. **Built-in offline utilities:** Includes CLDR emoji search, prefix-trie text expansion (`//iso`, `//date`, `//time`, custom snippets), and an inline `=` calculator, unit converter, and timezone engine.
-4. **Native tactile iOS shell:** Renders sculpted 2.5D/3D mechanical keycaps (`KeyCapButton`), customizable swipe trails, per-key flick symbols, `.` quick-symbol popups, and a spacebar trackpad.
-5. **Optional Full Access drawers (off by default):** Adds explicit-action Wikipedia reference cards, BYOK Giphy GIF search, explicit clipboard capture, and opt-in BYOK AI/MCP transforms with payload previews and OTP/secret detection.
+- **Types and swipes offline:** Predicts taps and glide gestures quickly with zero cloud lookups.
+- **Learns privately on device:** Stores your personal words and phrases locally inside the keyboard extension.
+- **Adds built-in typing tools:** Includes offline emoji search, custom text snippets, and an inline calculator.
+- **Feels native on iOS:** Features sculpted keycaps, swipe trails, flick symbols, and a spacebar trackpad.
+- **Offers opt-in Full Access tools:** Adds manual Wikipedia lookup, GIFs, clipboard capture, and BYOK AI.
+
+### Offline vs. Optional Tools
+
+- **Always offline (Full Access OFF):** Typing, swipe, personal dictionary, emoji search, snippets, and inline math.
+- **Optional (Full Access ON):** Wikipedia lookup, BYOK Giphy search, clipboard capture, and opt-in BYOK AI.
 
 ## Why Use KeyForge
 
-- **100% functional offline:** Typing, swipe decoding, personal dictionary learning, emoji search, snippets, and inline math work with **Allow Full Access: OFF** and zero outbound network connections.
-- **Zero telemetry or passive keystroke logging:** KeyForge collects no analytics and never writes keystrokes, clipboard entries, dictionary words, or API keys to diagnostics. See [PRIVACY.md](PRIVACY.md).
-- **Memory-safe Rust core:** All logic crates enforce `#![forbid(unsafe_code)]` behind a `catch_unwind`-isolated C ABI boundary (`KeyForgeFFI.xcframework`).
-- **Explicit opt-in for network tools:** No embedded provider keys and no background requests. Optional Full Access tools run only when you tap them, with per-provider consent and HTTPS-only enforcement.
+- **Works with Full Access off:** Every core typing feature runs locally with zero network connections.
+- **Zero telemetry or logging:** Never collects analytics or records keystrokes, clipboard items, or API keys.
+- **Memory-safe core:** Built in Rust with unsafe code forbidden across all logic crates.
+- **No hidden network calls:** Optional online tools run only when you tap them explicitly.
 
 ---
 
